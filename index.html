@@ -4,154 +4,571 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>New Year 2024</title>
-
-    <!-- Style Sheet - 1 -->
+    <title>Happy New Year 2026</title>
+    <!-- Tailwind CSS (via Vite handling style.css) -->
     <link rel="stylesheet" href="style.css">
-
-    <!-- Style Sheet - 2 -->
-    <link rel="stylesheet" href="styletwo.css">
-
-    <!-- Favicon -->
-    <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
-
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700;900&family=Dancing+Script:wght@600;700&display=swap"
+        rel="stylesheet">
+    <!-- Confetti Library -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
     <style>
         body {
-            background: linear-gradient(to right, #03001e, #7303c0, #ec38bc, #fdeff9);
-            background-size: 200%;
-            background-position: left;
-            animation: Bachgroundchanging 7000ms linear infinite alternate;
-            font-family: 'Comic Neue', cursive;
+            font-family: 'Outfit', sans-serif;
+            overflow-x: hidden;
         }
 
-        /* Keyframe for Bachgroundchanging */
-        @keyframes Bachgroundchanging {
+        .font-script {
+            font-family: 'Dancing Script', cursive;
+        }
+
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .text-glow {
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.5), 0 0 20px rgba(255, 255, 255, 0.3);
+        }
+
+        .animate-float {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
             0% {
-                background-position: right;
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-20px);
             }
 
             100% {
-                background-position: left;
+                transform: translateY(0px);
             }
         }
 
-        .Textshinging {
-            background-image: linear-gradient(to right, #30cfd0 0%, #330867 100%);
-            background-clip: text;
-            -webkit-text-fill-color: transparent;
-            animation: ShiningText 10000ms linear infinite;
-            background-size: 200%;
+        /* Heart Animation CSS */
+        .heart-bg {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: #ec4899;
+            transform: rotate(45deg);
+            animation: fly 10s linear infinite;
+            opacity: 0;
+            bottom: -20px;
         }
 
-        /* Keyframe for shining the text */
-        @keyframes ShiningText {
+        .heart-bg::before,
+        .heart-bg::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #ec4899;
+        }
+
+        .heart-bg::before {
+            top: -10px;
+            left: 0;
+        }
+
+        .heart-bg::after {
+            top: 0;
+            left: -10px;
+        }
+
+        @keyframes fly {
             0% {
-                background-position: 500%;
+                bottom: -20px;
+                opacity: 0;
+                transform: rotate(45deg) translateX(0);
+            }
+
+            50% {
+                opacity: 0.6;
             }
 
             100% {
-                background-position: -500%;
+                bottom: 100%;
+                opacity: 0;
+                transform: rotate(45deg) translateX(50px);
             }
         }
 
-        .Writing-Effect {
-            overflow: hidden;
-            white-space: nowrap;
-            letter-spacing: 0.15em;
-            animation: TypingEffect1 3.5s steps(400, end) forwards;
+        @keyframes heartbeat {
+
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.3);
+            }
         }
 
-        @keyframes TypingEffect1 {
-            from {
-                width: 0;
-            }
+        .animate-heartbeat {
+            animation: heartbeat 1.5s infinite;
+        }
 
-            to {
-                width: 100%;
-            }
+        /* Celebration Overlay */
+        #celebration-overlay {
+            background: radial-gradient(circle, rgba(20, 20, 30, 0.95) 0%, rgba(0, 0, 0, 1) 100%);
         }
     </style>
-
 </head>
 
-<body>
+<body class="bg-gray-900 text-white min-h-screen relative selection:bg-pink-500 selection:text-white">
 
-    <div class="Maindiv w-[100vw] h-[100vh] sm:h-[80vh] lg:h-[80vh] flex justify-around items-center">
-        <!-- Div for White Background -->
-        <div class=" bg-white w-[90vw] h-max py-8 px-8 rounded-lg flex flex-col" id="InfoBox">
-
-            <!-- Div for HPY text -->
-            <div class="Writing-Effect">
-                <div class="Textshinging">
-                    <h1 class="text-7xl sm:text-lg lg:text-2xl">Happy New Year 2024</h1>
-                </div>
-            </div>
-
-            <!-- Div for Message -->
-            <div class="Textshinging hidden text-justify transition-all duration-1000" id="Messagebox">
-                <h1 class="text-2xl my-6 sm:text-sm">I hope this new year will bring new life to you. God will give you
-                    strength to
-                    overcome the obstacles this year. I hope this year you achieve your dream goals. I hope
-                    this year you upgrade your skills and knowledge. I hope this year 2024, brings good health
-                    and wealth for you. Use this year to improve your life. Do not waste this year's time. Use this year
-                    for the best good things. Once again, happy new year 2024!
-                </h1>
-            </div>
-
-            <!-- Div for Creator Name -->
-            <div id="creatorname" class="hidden transition-all duration-500 justify-end">
-                <div class="Textshinging">
-                    <h1 class="text-3xl text-left sm:text-sm">~ SM</h1>
-                </div>
-            </div>
-
-        </div>
+    <!-- Background Image -->
+    <div class="fixed inset-0 z-0">
+        <img src="https://images.unsplash.com/photo-1467810563316-b5476525c0f9?q=80&w=2069&auto=format&fit=crop"
+            alt="New Year Background" class="w-full h-full object-cover opacity-60">
+        <div class="absolute inset-0 bg-gradient-to-t from-gray-900 via-gray-900/40 to-transparent"></div>
     </div>
 
+    <!-- Celebration Overlay (Hidden by default) -->
+    <div id="celebration-overlay"
+        class="fixed inset-0 z-50 flex flex-col items-center justify-center hidden text-center p-4">
+        <h1
+            class="text-6xl md:text-9xl font-black text-transparent bg-clip-text bg-gradient-to-r from-yellow-400 via-red-500 to-pink-500 text-glow mb-8 animate-bounce">
+            HAPPY NEW YEAR <br> 2026!
+        </h1>
+        <p class="text-2xl md:text-4xl text-white font-script mb-8">
+            May all your dreams come true! 🥂✨
+        </p>
+        <button onclick="location.reload()"
+            class="px-8 py-3 bg-white text-black rounded-full font-bold hover:bg-gray-200 transition">
+            Celebrate Again ↺
+        </button>
+    </div>
 
+    <!-- Main Content -->
+    <main id="main-content"
+        class="relative z-10 container mx-auto px-4 py-8 flex flex-col items-center justify-center min-h-screen">
 
+        <!-- Greeting Section -->
+        <div class="text-center mb-12 animate-float">
+            <h2 class="text-3xl md:text-5xl font-script text-pink-400 mb-2">Welcome to the Future</h2>
+            <h1
+                class="text-7xl md:text-9xl font-black text-transparent bg-clip-text bg-gradient-to-r from-pink-500 via-purple-500 to-indigo-500 text-glow">
+                2026
+            </h1>
+            <p class="text-xl md:text-2xl text-gray-200 mt-4 max-w-2xl mx-auto">
+                May this new year bring you endless opportunities, joy, and success. Let's make it legendary!
+            </p>
+        </div>
+
+        <!-- Countdown Timer -->
+        <div id="countdown-container" class="flex flex-wrap justify-center gap-4 mb-16">
+            <div class="glass-panel p-6 rounded-2xl text-center w-28 md:w-32">
+                <span id="days" class="block text-4xl md:text-5xl font-bold">00</span>
+                <span class="text-xs uppercase tracking-widest text-pink-300">Days</span>
+            </div>
+            <div class="glass-panel p-6 rounded-2xl text-center w-28 md:w-32">
+                <span id="hours" class="block text-4xl md:text-5xl font-bold">00</span>
+                <span class="text-xs uppercase tracking-widest text-pink-300">Hours</span>
+            </div>
+            <div class="glass-panel p-6 rounded-2xl text-center w-28 md:w-32">
+                <span id="minutes" class="block text-4xl md:text-5xl font-bold">00</span>
+                <span class="text-xs uppercase tracking-widest text-pink-300">Minutes</span>
+            </div>
+            <div class="glass-panel p-6 rounded-2xl text-center w-28 md:w-32">
+                <span id="seconds" class="block text-4xl md:text-5xl font-bold">00</span>
+                <span class="text-xs uppercase tracking-widest text-pink-300">Seconds</span>
+            </div>
+        </div>
+
+        <!-- Gallery Section (One-by-One Carousel) -->
+        <section class="max-w-lg w-full mb-16 px-4 relative mx-auto">
+            <!-- Floating Hearts Background for this section -->
+            <div class="absolute inset-0 pointer-events-none overflow-hidden -z-10">
+                <div class="heart-bg"></div>
+                <div class="heart-bg" style="animation-delay: 2s; left: 20%;"></div>
+                <div class="heart-bg" style="animation-delay: 4s; left: 70%;"></div>
+            </div>
+
+            <h3 class="text-3xl font-bold mb-6 text-center font-script text-pink-400 drop-shadow-lg">
+                Memories & Love <span class="text-red-500 inline-block animate-heartbeat">❤️</span>
+            </h3>
+
+            <!-- Carousel Container -->
+            <div class="relative glass-panel p-3 rounded-2xl shadow-2xl shadow-pink-900/40 group overflow-hidden">
+
+                <!-- Slides -->
+                <div id="carousel-track" class="flex transition-transform duration-500 ease-out">
+
+                    <!-- Slide 1 -->
+                    <div class="w-full flex-shrink-0 relative">
+                        <img src="/Screenshot%202025-12-26%20231248.png"
+                            class="w-full h-80 object-cover rounded-xl border border-white/10" alt="Memory 1">
+                        <div class="absolute bottom-4 left-0 right-0 p-2 text-center">
+                            <span
+                                class="bg-black/60 backdrop-blur-md text-white px-4 py-1 rounded-full text-sm font-script">Sweet
+                                Memories 🦋</span>
+                        </div>
+                    </div>
+
+                    <!-- Slide 2 -->
+                    <div class="w-full flex-shrink-0 relative">
+                        <img src="/Screenshot%202025-12-26%20231330.png"
+                            class="w-full  object-cover rounded-xl border border-white/10" alt="Memory 2">
+                        <div class="absolute bottom-4 left-0 right-0 p-2 text-center">
+                            <span
+                                class="bg-black/60 backdrop-blur-md text-white px-4 py-1 rounded-full text-sm font-script">Pure
+                                Joy 🌹</span>
+                        </div>
+                    </div>
+
+                    <!-- Slide 3 -->
+                    <div class="w-full flex-shrink-0 relative">
+                        <img src="/Screenshot%202025-12-26%20231350.png"
+                            class="w-full h-90 object-cover rounded-xl border border-white/10" alt="Memory 3">
+                        <div class="absolute bottom-4 left-0 right-0 p-2 text-center">
+                            <span
+                                class="bg-black/60 backdrop-blur-md text-white px-4 py-1 rounded-full text-sm font-script">Together
+                                Forever 💑</span>
+                        </div>
+                    </div>
+
+                    <!-- Slide 4 -->
+                    <div class="w-full flex-shrink-0 relative">
+                        <img src="/Screenshot%202025-12-26%20241411.png"
+                            onerror="this.src='/Screenshot%202025-12-26%20231411.png'"
+                            class="w-full h-90 object-cover rounded-xl border border-white/10" alt="Memory 4">
+                        <div class="absolute bottom-4 left-0 right-0 p-2 text-center">
+                            <span
+                                class="bg-black/60 backdrop-blur-md text-white px-4 py-1 rounded-full text-sm font-script">Looking
+                                Forward ✨</span>
+                        </div>
+                    </div>
+
+                    <!-- Slide 5 (New) -->
+                    <div class="w-full flex-shrink-0 relative">
+                        <img src="/p1.png" class="w-full h-100 object-cover rounded-xl border border-white/10"
+                            alt="Memory 5">
+                        <div class="absolute bottom-4 left-0 right-0 p-2 text-center">
+                            <span
+                                class="bg-black/60 backdrop-blur-md text-white px-4 py-1 rounded-full text-sm font-script">New
+                                Beginnings 🥂</span>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Navigation Buttons -->
+                <button onclick="moveSlide(-1)"
+                    class="absolute left-4 top-1/2 -translate-y-1/2 bg-black/50 hover:bg-pink-500 text-white p-2 rounded-full transition backdrop-blur-sm">
+                    ❮
+                </button>
+                <button onclick="moveSlide(1)"
+                    class="absolute right-4 top-1/2 -translate-y-1/2 bg-black/50 hover:bg-pink-500 text-white p-2 rounded-full transition backdrop-blur-sm">
+                    ❯
+                </button>
+
+                <!-- Dots -->
+                <div class="flex justify-center gap-2 mt-4 absolute bottom-2 left-0 right-0">
+                    <button onclick="goToSlide(0)"
+                        class="w-2 h-2 rounded-full bg-white/50 hover:bg-white transition dot-indicator"></button>
+                    <button onclick="goToSlide(1)"
+                        class="w-2 h-2 rounded-full bg-white/50 hover:bg-white transition dot-indicator"></button>
+                    <button onclick="goToSlide(2)"
+                        class="w-2 h-2 rounded-full bg-white/50 hover:bg-white transition dot-indicator"></button>
+                    <button onclick="goToSlide(3)"
+                        class="w-2 h-2 rounded-full bg-white/50 hover:bg-white transition dot-indicator"></button>
+                    <button onclick="goToSlide(4)"
+                        class="w-2 h-2 rounded-full bg-white/50 hover:bg-white transition dot-indicator"></button>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- New Year's Chegs (Wishes/Resolutions) -->
+        <section class="max-w-4xl w-full mb-16 text-center">
+            <h3 class="text-3xl font-bold mb-8">New Year's Checklist (Chegs)</h3>
+            <div class="flex flex-col md:flex-row gap-8 justify-center items-center">
+                <!-- Generator -->
+                <div class="glass-panel p-8 rounded-2xl flex-1 w-full max-w-md">
+                    <h4 class="text-xl font-bold mb-4 text-purple-300">Wish Generator</h4>
+                    <p id="wish-text" class="text-lg italic min-h-[5rem] flex items-center justify-center">
+                        "Click the button to get a random wish for 2026!"
+                    </p>
+                    <button onclick="generateWish()"
+                        class="mt-4 px-6 py-2 bg-gradient-to-r from-pink-500 to-purple-600 rounded-full font-bold hover:shadow-lg hover:shadow-purple-500/50 transition transform active:scale-95">
+                        ✨ Generate Wish
+                    </button>
+                    <!-- Small instruction for user -->
+                    <p class="text-xs text-gray-400 mt-2">Click below for some magic!</p>
+                </div>
+
+                <!-- Checklist -->
+                <div class="glass-panel p-8 rounded-2xl flex-1 w-full max-w-md text-left">
+                    <h4 class="text-xl font-bold mb-4 text-purple-300">My 2026 Goals</h4>
+                    <ul class="space-y-3">
+                        <li class="flex items-center gap-3">
+                            <input type="checkbox" class="w-5 h-5 accent-pink-500 rounded cursor-pointer">
+                            <span>Learn a new skill</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <input type="checkbox" class="w-5 h-5 accent-pink-500 rounded cursor-pointer">
+                            <span>Travel to a new place</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <input type="checkbox" class="w-5 h-5 accent-pink-500 rounded cursor-pointer">
+                            <span>Read 12 books</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <input type="checkbox" class="w-5 h-5 accent-pink-500 rounded cursor-pointer">
+                            <span>Stay healthy & fit</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <input type="checkbox" class="w-5 h-5 accent-pink-500 rounded cursor-pointer">
+                            <span>Be happy!</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="text-gray-400 text-sm pb-8">
+            <p>Designed with ❤️ for a Happy 2026</p>
+        </footer>
+
+    </main>
+
+    <!-- Music Player (Uscic) -->
+    <div class="fixed bottom-6 right-6 z-50 flex flex-col items-end gap-2">
+        <!-- Hint -->
+        <div id="music-hint" class="bg-white text-black text-xs px-2 py-1 rounded mb-1 animate-bounce">
+            Click to play music! 🎵
+        </div>
+        <div class="glass-panel p-3 rounded-full flex items-center gap-3 pr-6 shadow-2xl cursor-pointer transition hover:scale-105 group"
+            onclick="toggleMusic()">
+            <div class="bg-gradient-to-r from-pink-500 to-purple-600 p-3 rounded-full">
+                <svg id="music-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                    class="animate-spin-slow">
+                    <path d="M9 18V5l12-2v13"></path>
+                    <circle cx="6" cy="18" r="3"></circle>
+                    <circle cx="18" cy="16" r="3"></circle>
+                </svg>
+            </div>
+            <span class="font-bold group-hover:text-pink-300 transition">Play Music</span>
+        </div>
+        <!-- Using a reliable CDN for audio (Pixabay) -->
+        <audio id="bg-music" loop>
+            <source src="l1.mp3" type="audio/mp3">
+            Your browser does not support the audio element.
+        </audio>
+    </div>
+
+    <!-- Scripts -->
     <script>
-        // Showing greeting message
-        setTimeout(() => {
-            let MB = document.getElementById('Messagebox')
-            MB.style.display = 'flex';
-        }, 3600);
-        // Showing creator name
-        setTimeout(() => {
-            let sm = document.getElementById('creatorname')
-            sm.style.display = 'flex';
-        }, 7200);
-        window.onload = function () {
-            try {
-                // First background color
-                setInterval(() => {
-                    document.body.style.background = "linear-gradient(to right, #a80077, #66ff00)";
-                    document.body.style.animation = "Bachgroundchanging 7000ms linear infinite alternate";
-                    document.body.style.backgroundSize = '200%'
-                    document.body.style.backgroundPosition = 'left'
-                }, 14000);
-                // Second background color 
-                setInterval(() => {
-                    document.body.style.background = "linear-gradient(to right, #1d4350, #a43931)";
-                    document.body.style.animation = "Bachgroundchanging 7000ms linear infinite alternate";
-                    document.body.style.backgroundSize = '200%'
-                    document.body.style.backgroundPosition = 'left'
-                }, 28000);
-                // Default background color
-                setInterval(() => {
-                    document.body.style.background = "linear-gradient(to right, #03001e, #7303c0, #ec38bc, #fdeff9)";
-                    document.body.style.animation = "Bachgroundchanging 7000ms linear infinite alternate";
-                    document.body.style.backgroundSize = '200%'
-                    document.body.style.backgroundPosition = 'left'
-                }, 42000);
+        // --- Carousel Logic ---
+        let currentSlide = 0;
+        const totalSlides = 5;
+        let slideInterval;
+
+        function updateCarousel() {
+            const track = document.getElementById('carousel-track');
+            if (track) {
+                track.style.transform = `translateX(-` + (currentSlide * 100) + `%)`;
+
+                // Update dots
+                document.querySelectorAll('.dot-indicator').forEach((dot, index) => {
+                    dot.classList.toggle('bg-white', index === currentSlide);
+                    dot.classList.toggle('bg-white/50', index !== currentSlide);
+                });
             }
-            catch {
-                console.log('Error')
+        }
+
+        function moveSlide(direction) {
+            currentSlide = (currentSlide + direction + totalSlides) % totalSlides;
+            updateCarousel();
+            // Reset timer on manual interaction
+            resetSlideTimer();
+        }
+
+        function goToSlide(index) {
+            currentSlide = index;
+            updateCarousel();
+            resetSlideTimer();
+        }
+
+        function startSlideTimer() {
+            slideInterval = setInterval(() => {
+                currentSlide = (currentSlide + 1) % totalSlides;
+                updateCarousel();
+            }, 3000); // 3 seconds
+        }
+
+        function resetSlideTimer() {
+            clearInterval(slideInterval);
+            startSlideTimer();
+        }
+
+        // Initialize carousel and start timer
+        setTimeout(() => {
+            updateCarousel();
+            startSlideTimer();
+        }, 100);
+
+        // --- Countdown & Celebration Logic ---
+        const nextYear = new Date('January 1, 2026 00:00:00').getTime();
+        let celebrationTriggered = false;
+
+        function updateCountdown() {
+            const now = new Date().getTime();
+            const distance = nextYear - now;
+
+            if (distance < 0) {
+                // Time's up!
+                if (!celebrationTriggered) {
+                    launchCelebration();
+                    celebrationTriggered = true;
+                }
+                return;
             }
 
-        };
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            document.getElementById('days').innerText = String(days).padStart(2, '0');
+            document.getElementById('hours').innerText = String(hours).padStart(2, '0');
+            document.getElementById('minutes').innerText = String(minutes).padStart(2, '0');
+            document.getElementById('seconds').innerText = String(seconds).padStart(2, '0');
+        }
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+
+        function launchCelebration() {
+            // Hide main content
+            document.getElementById('main-content').classList.add('hidden');
+
+            // Show celebration overlay
+            const overlay = document.getElementById('celebration-overlay');
+            overlay.classList.remove('hidden');
+            overlay.classList.add('flex'); // Enable flexbox for centering
+
+            // Launch Confetti!
+            const duration = 15 * 1000;
+            const animationEnd = Date.now() + duration;
+            const defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 60 };
+
+            function random(min, max) {
+                return Math.random() * (max - min) + min;
+            }
+
+            const interval = setInterval(function () {
+                const timeLeft = animationEnd - Date.now();
+
+                if (timeLeft <= 0) {
+                    return clearInterval(interval);
+                }
+
+                const particleCount = 50 * (timeLeft / duration);
+                // since particles fall down, start a bit higher than random
+                confetti(Object.assign({}, defaults, { particleCount, origin: { x: random(0.1, 0.3), y: Math.random() - 0.2 } }));
+                confetti(Object.assign({}, defaults, { particleCount, origin: { x: random(0.7, 0.9), y: Math.random() - 0.2 } }));
+            }, 250);
+
+            // Play music if not already playing
+            if (!isPlaying) toggleMusic();
+        }
+
+        // --- Wish Generator Logic ---
+        const wishes = [
+            "May your 2026 be filled with love, laughter, and light!",
+            "Cheers to health, happiness, and prosperity in 2026!",
+            "New year, new adventures. Make same memories!",
+            "Wishing you a year full of blessings and meaningful moments.",
+            "Dream big and make it happen in 2026!",
+            "May every day of the new year glow with good cheer.",
+            "Here's to a bright New Year and a fond farewell to the old!",
+            "May this year bring new happiness, new goals, and new achievements."
+        ];
+
+        function generateWish() {
+            const randomIndex = Math.floor(Math.random() * wishes.length);
+            const wishElement = document.getElementById('wish-text');
+            wishElement.style.opacity = 0;
+            setTimeout(() => {
+                wishElement.innerText = '"' + wishes[randomIndex] + '"';
+                wishElement.style.opacity = 1;
+            }, 300);
+        }
+
+        // --- Music Logic ---
+        const audio = document.getElementById('bg-music');
+        const musicIcon = document.getElementById('music-icon');
+        const musicHint = document.getElementById('music-hint');
+        let isPlaying = false;
+
+        function toggleMusic() {
+            if (isPlaying) {
+                audio.pause();
+                stopMusicUI();
+            } else {
+                audio.play().then(() => {
+                    startMusicUI();
+                }).catch(e => {
+                    console.error("Audio error:", e);
+                    alert("Please interact with the document first or allow audio! (Browser policy)");
+                });
+            }
+            isPlaying = !isPlaying;
+        }
+
+        function startMusicUI() {
+            // spin
+            document.querySelector('.animate-spin-slow').style.animation = 'spin 3s linear infinite';
+            document.querySelector('.animate-spin-slow').classList.add('text-pink-300');
+            // Hide hint
+            if (musicHint) musicHint.style.display = 'none';
+        }
+
+        function stopMusicUI() {
+            // stop spin
+            document.querySelector('.animate-spin-slow').style.animation = 'none';
+            document.querySelector('.animate-spin-slow').classList.remove('text-pink-300');
+        }
+
+        // Auto-play music after 1 second
+        setTimeout(() => {
+            if (!isPlaying) {
+                audio.play().then(() => {
+                    isPlaying = true;
+                    startMusicUI();
+                }).catch(e => {
+                    console.log("Auto-play blocked by browser policy. Waiting for user interaction.");
+                });
+            }
+        }, 1000);
+
+        // Add custom spin CSS
+        const style = document.createElement('style');
+        style.innerHTML = `
+            @keyframes spin {
+                from { transform: rotate(0deg); }
+                to { transform: rotate(360deg); }
+            }
+            .animate-spin-slow {
+                animation: none;
+            }
+        `;
+        document.head.appendChild(style);
+
     </script>
-
 </body>
 
 </html>
